@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxFast | MP4 para MP3</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-wave-square"></i>
+                    <span>LuxFast</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#como-funciona"><i class="fas fa-info-circle"></i> Como funciona</a></li>
+                    <li><a href="#recursos"><i class="fas fa-star"></i> Recursos</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Converta <span class="highlight">MP4 para MP3</span> em segundos</h1>
+                    <p class="hero-subtitle">Extraia áudio de vídeos com qualidade superior. Rápido, seguro e 100% gratuito!</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <i class="fas fa-bolt"></i>
+                            <span class="stat-number">Super Rápido</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-lock"></i>
+                            <span class="stat-number">100% Seguro</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span class="stat-number">Multiplataforma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <div class="audio-wave">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <div class="format-conversion">
+                            <div class="format-box mp4-format">
+                                <i class="fas fa-file-video"></i>
+                                <span>MP4</span>
+                            </div>
+                            <div class="conversion-arrow">
+                                <i class="fas fa-long-arrow-alt-right"></i>
+                            </div>
+                            <div class="format-box mp3-format">
+                                <i class="fas fa-file-audio"></i>
+                                <span>MP3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Área de Conversão -->
+            <section class="converter-section">
+                <div class="converter-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-magic"></i> Conversor de Vídeo</h2>
+                        <p>Selecione seu vídeo para converter em áudio MP3</p>
+                    </div>
+                    
+                    <!-- ÁREA DE UPLOAD UNIVERSAL -->
+                    <div class="upload-container">
+                        <!-- Para Desktop: Drag & Drop -->
+                        <div class="upload-area" id="desktopUploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Arraste e solte seu vídeo aqui</h3>
+                            <p>Ou clique para selecionar</p>
+                            <input type="file" id="desktopFileInput" accept="video/*" class="desktop-input">
+                            <div class="upload-info">
+                                <p><i class="fas fa-desktop"></i> <strong>Computador:</strong> Arraste ou clique</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Para Mobile: Botão Especial -->
+                        <div class="mobile-upload" id="mobileUploadArea">
+                            <div class="mobile-upload-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Converter vídeo do celular</h3>
+                            <p>Toque no botão abaixo</p>
+                            <button type="button" class="mobile-upload-btn" id="mobileUploadBtn">
+                                <i class="fas fa-video"></i> ESCOLHER VÍDEO
+                            </button>
+                            <input type="file" id="mobileFileInput" accept="video/*,capture=camcorder" class="mobile-input">
+                            <div class="upload-info">
+                                <p><i class="fas fa-mobile-alt"></i> <strong>Celular:</strong> Galeria ou Câmera</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações do Arquivo -->
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-details">
+                            <div class="file-icon">
+                                <i class="fas fa-file-video"></i>
+                            </div>
+                            <div class="file-text">
+                                <h4 id="fileName">Nenhum arquivo selecionado</h4>
+                                <p id="fileSize">Tamanho do arquivo aparecerá aqui</p>
+                                <p id="fileStatus"><i class="fas fa-check-circle"></i> Arquivo carregado com sucesso!</p>
+                            </div>
+                            <button class="remove-btn" id="removeFile">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">0%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão de conversão -->
+                    <div class="action-buttons">
+                        <button class="btn-convert" id="convertBtn">
+                            <i class="fas fa-play-circle"></i> Converter para MP3
+                        </button>
+                        <button class="btn-secondary" id="cancelBtn" disabled>
+                            <i class="fas fa-times-circle"></i> Cancelar
+                        </button>
+                    </div>
+                    
+                    <!-- Resultado -->
+                    <div class="result-section" id="resultSection">
+                        <div class="result-header">
+                            <h3><i class="fas fa-music"></i> Seu MP3 está pronto!</h3>
+                            <p>Faça o download do seu arquivo convertido</p>
+                        </div>
+                        <div class="result-content">
+                            <div class="result-file">
+                                <div class="result-icon">
+                                    <i class="fas fa-file-audio"></i>
+                                </div>
+                                <div class="result-details">
+                                    <h4 id="resultFileName">audio-convertido.mp3</h4>
+                                    <p id="resultFileSize">Tamanho: -- MB</p>
+                                    <div class="audio-player">
+                                        <audio controls id="audioPlayer" playsinline></audio>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn-download" id="downloadBtn">
+                                    <i class="fas fa-download"></i> Baixar MP3
+                                </button>
+                                <button class="btn-secondary" id="convertAnother">
+                                    <i class="fas fa-redo"></i> Converter outro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recursos -->
+            <section class="features">
+                <h2 class="section-title">Funciona em Todos os Dispositivos</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h3>iPhone & iPad</h3>
+                        <p>Funciona perfeitamente no Safari iOS</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <h3>Android</h3>
+                        <p>Chrome, Firefox e outros navegadores</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3>Computador</h3>
+                        <p>Windows, Mac e Linux</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Super Rápido</h3>
+                        <p>Conversão em segundos</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-wave-square"></i>
+                        <span>LuxFast</span>
+                    </div>
+                    <p>O conversor que funciona em todos os dispositivos!</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LuxFast. Criado por LUXCODE Progamation's</p>
+                <p class="compatibility">✅ Compatível com: iPhone • Android • Windows • Mac</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
